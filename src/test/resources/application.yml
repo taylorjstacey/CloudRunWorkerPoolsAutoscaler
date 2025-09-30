@@ -1,0 +1,25 @@
+gcp:
+  project-id: your-project-id
+  location: us-central1
+  worker-pool-name: your-worker-pool
+
+pubsub:
+  subscription-id: your-subscription-name
+
+autoscaler:
+  enabled: false
+  poll-interval-ms: 60000
+  min-instances: 1
+  max-instances: 10
+  messages-per-instance: 100
+  max-message-age-seconds: 300
+  cooldown-ms: 120000
+
+server:
+  port: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

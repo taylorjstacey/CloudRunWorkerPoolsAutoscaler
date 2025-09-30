@@ -1,0 +1,31 @@
+gcp:
+  project-id: your-gcp-project-id
+  location: us-central1
+  worker-pool-name: your-worker-pool-name
+
+pubsub:
+  subscription-id: your-subscription-id
+
+autoscaler:
+  enabled: true
+  # Polling interval in milliseconds
+  poll-interval-ms: 60000
+  # Minimum instances (never scale below this)
+  min-instances: 1
+  # Maximum instances (never scale above this)
+  max-instances: 10
+  # Target messages per instance
+  messages-per-instance: 100
+  # Maximum message age in seconds before aggressive scale up
+  max-message-age-seconds: 300
+  # Cooldown period in milliseconds between scale operations
+  cooldown-ms: 120000
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
